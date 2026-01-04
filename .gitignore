@@ -4,13 +4,12 @@ __pycache__/
 *$py.class
 
 # Virtual environments
-/backend/venv/
+venv/
 .venv/
 
 # Django
 *.log
 *.pot
-*.pyc
 media/
 db.sqlite3
 db.sqlite3-journal
@@ -18,22 +17,16 @@ staticfiles/
 coverage.xml
 
 # VS Code
-/.vscode/
+.vscode/
 
 # macOS
 .DS_Store
 
 # Node
-/frontend/node_modules/
+frontend/node_modules/
 
 # Env
 .env
-.venv
-
-# Byte-compiled / optimized / DLL files
-*.pyc
-*.pyo
-*.pyd
 
 # Distribution / packaging
 build/
