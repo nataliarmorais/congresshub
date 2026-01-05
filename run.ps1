@@ -1,4 +1,5 @@
 # Ativa o ambiente virtual
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\venv\Scripts\Activate.ps1
 
 # Entra no backend

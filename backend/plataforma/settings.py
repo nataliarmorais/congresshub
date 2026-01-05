@@ -1,15 +1,15 @@
 from pathlib import Path
 
+# ======================
 # BASE DIR
+# ======================
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # ======================
 # SEGURANÇA (DEV)
 # ======================
 SECRET_KEY = 'django-insecure-dev-key'
-
 DEBUG = True
-
 ALLOWED_HOSTS = []
 
 # ======================
@@ -22,8 +22,6 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-
-    # apps do projeto
     'core',
 ]
 
@@ -48,15 +46,16 @@ ROOT_URLCONF = 'plataforma.urls'
 WSGI_APPLICATION = 'plataforma.wsgi.application'
 
 # ======================
-# TEMPLATES
+# TEMPLATES  (FRONTEND SEPARADO)
 # ======================
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
 
-        # IMPORTANTE:
-        # usamos templates dentro dos apps (core/templates/core)
-        'DIRS': [],
+        # templates fora do app
+        'DIRS': [
+            BASE_DIR.parent / 'frontend' / 'templates',
+        ],
 
         'APP_DIRS': True,
 
@@ -72,7 +71,7 @@ TEMPLATES = [
 ]
 
 # ======================
-# BANCO DE DADOS (DEV)
+# BANCO DE DADOS
 # ======================
 DATABASES = {
     'default': {
@@ -85,39 +84,31 @@ DATABASES = {
 # SENHAS
 # ======================
 AUTH_PASSWORD_VALIDATORS = [
-    {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
-    },
+    {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
 # ======================
 # INTERNACIONALIZAÇÃO
 # ======================
 LANGUAGE_CODE = 'pt-br'
-
 TIME_ZONE = 'America/Recife'
-
 USE_I18N = True
 USE_TZ = True
 
 # ======================
-# ARQUIVOS ESTÁTICOS
+# ARQUIVOS ESTÁTICOS  ⭐ AQUI ESTAVA O PROBLEMA
 # ======================
 STATIC_URL = '/static/'
 
-# NÃO usar STATICFILES_DIRS
-# estamos usando static dentro do app: core/static/core/
+# static fora do app (frontend/static)
+STATICFILES_DIRS = [
+    BASE_DIR.parent / 'frontend' / 'static',
+]
 
 # ======================
-# PADRÃO
+# DEFAULT FIELD
 # ======================
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

@@ -3,5 +3,5 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('core.urls')), # O mestre chama o subordinado (core)
+    path('', include('core.urls')),
 ]
