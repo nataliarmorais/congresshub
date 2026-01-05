@@ -5,7 +5,3 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('core.urls')),
 ]
-
-urlpatterns = [
-    path("cadastro/", cadastro, name="cadastro"),
-]
