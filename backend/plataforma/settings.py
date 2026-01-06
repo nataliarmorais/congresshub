@@ -11,6 +11,33 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-dev-key'
 DEBUG = True
 ALLOWED_HOSTS = []
+# Load simple .env file (KEY=VALUE lines) into environment if present
+env_file = BASE_DIR / '.env'
+if env_file.exists():
+    for raw in env_file.read_text().splitlines():
+        line = raw.strip()
+        if not line or line.startswith('#'):
+            continue
+        if '=' in line:
+            k, v = line.split('=', 1)
+            os.environ.setdefault(k.strip(), v.strip())
+
+
+# Quick-start development settings - unsuitable for production
+# See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
+
+# SECURITY WARNING: keep the secret key used in production secret!
+SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-^hbqanul)unud^36_^c*9^sfmlk6slvgdepl!mt25ez-^r6l=l')
+
+# SECURITY WARNING: don't run with debug turned on in production!
+#DEBUG = os.environ.get('DEBUG', 'False').strip().lower() in ('1', 'true', 'yes')
+DEBUG = True
+#ALLOWED_HOSTS = [h.strip() for h in os.environ.get('ALLOWED_HOSTS', '').split(',') if h.strip()]
+ALLOWED_HOSTS = ['*']
+# Mude de 'plataforma.User' para 'core.User'
+AUTH_USER_MODEL = 'core.User'
+
+# Application definition
 
 # ======================
 # APLICAÇÕES
