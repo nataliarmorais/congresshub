@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 
 # ======================
 # BASE DIR
@@ -8,8 +9,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # ======================
 # SEGURANÇA (DEV)
 # ======================
-SECRET_KEY = 'django-insecure-dev-key'
+SECRET_KEY = os.environ.get(
+    'SECRET_KEY',
+    'django-insecure-dev-key'
+)
+
 DEBUG = True
+
 ALLOWED_HOSTS = []
 # Load simple .env file (KEY=VALUE lines) into environment if present
 env_file = BASE_DIR / '.env'
@@ -49,6 +55,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    # Apps do projeto
     'core',
 ]
 
@@ -73,13 +81,13 @@ ROOT_URLCONF = 'plataforma.urls'
 WSGI_APPLICATION = 'plataforma.wsgi.application'
 
 # ======================
-# TEMPLATES  (FRONTEND SEPARADO)
+# TEMPLATES (FRONTEND SEPARADO)
 # ======================
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
 
-        # templates fora do app
+        # templates fora do app (frontend/templates)
         'DIRS': [
             BASE_DIR.parent / 'frontend' / 'templates',
         ],
@@ -111,22 +119,33 @@ DATABASES = {
 # SENHAS
 # ======================
 AUTH_PASSWORD_VALIDATORS = [
-    {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
-    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
-    {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
-    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
+    {
+        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'
+    },
+    {
+        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'
+    },
+    {
+        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'
+    },
+    {
+        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'
+    },
 ]
 
 # ======================
 # INTERNACIONALIZAÇÃO
 # ======================
 LANGUAGE_CODE = 'pt-br'
+
 TIME_ZONE = 'America/Recife'
+
 USE_I18N = True
+
 USE_TZ = True
 
 # ======================
-# ARQUIVOS ESTÁTICOS  ⭐ AQUI ESTAVA O PROBLEMA
+# ARQUIVOS ESTÁTICOS
 # ======================
 STATIC_URL = '/static/'
 
