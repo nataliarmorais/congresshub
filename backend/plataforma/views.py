@@ -1,6 +1,8 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth.models import User
+from django.contrib.auth import get_user_model
 from .forms import CadastroForm
+
+User = get_user_model()
 
 def cadastro(request):
     if request.method == "POST":
