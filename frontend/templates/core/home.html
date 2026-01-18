@@ -1,5 +1,4 @@
 {% extends 'core/base.html' %}
-{% load static %}
 
 {% block title %}Home | CongressHub{% endblock %}
 
@@ -32,8 +31,7 @@
     <div class="flex justify-center gap-4 flex-wrap mb-16">
       <a href="{% url 'eventos' %}"
          class="bg-blue-900 text-white px-8 py-4 rounded-full
-                text-sm font-semibold flex items-center gap-2
-                hover:bg-blue-800 transition shadow-sm">
+                text-sm font-semibold hover:bg-blue-800 transition shadow-sm">
         Explorar eventos →
       </a>
 
@@ -77,27 +75,33 @@
       </p>
     </div>
 
+    {% if eventos %}
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      {% for evento in eventos|slice:":3" %}
-      <div class="bg-white rounded-2xl border shadow-sm
-                  hover:shadow-lg transition transform hover:-translate-y-1
-                  overflow-hidden">
+      {% for evento in eventos %}
+      <div class="bg-white rounded-2xl border shadow-sm hover:shadow-lg transition overflow-hidden">
 
-        <img src="{% static evento.imagem %}" class="w-full h-48 object-cover">
+        {% if evento.imagem %}
+          <img src="{{ evento.imagem.url }}" class="w-full h-48 object-cover">
+        {% endif %}
 
         <div class="p-6 space-y-2">
-          <h3 class="font-bold text-lg">{{ evento.titulo }}</h3>
-          <p class="text-sm text-gray-600">{{ evento.subtitulo }}</p>
+          <h3 class="font-bold text-lg">{{ evento.nome }}</h3>
+
+          {% if evento.descricao %}
+          <p class="text-sm text-gray-600">
+            {{ evento.descricao|truncatechars:90 }}
+          </p>
+          {% endif %}
 
           <ul class="text-sm text-gray-500 pt-2 space-y-1">
             <li>📅 {{ evento.data }}</li>
             <li>📍 {{ evento.local }}</li>
-            <li>👥 {{ evento.disponibilidade }}</li>
+            <li>🎟️ {{ evento.vagas_disponiveis }} vagas</li>
           </ul>
         </div>
 
         <div class="border-t px-6 py-4 flex justify-between items-center">
-          <p class="font-bold">{{ evento.preco }}</p>
+          <p class="font-bold">R$ {{ evento.preco }}</p>
 
           <a href="{% url 'evento_detalhe' evento.id %}"
              class="bg-blue-900 text-white px-6 py-3 rounded-full
@@ -109,50 +113,12 @@
       </div>
       {% endfor %}
     </div>
-
-  </div>
-</section>
-
-<!-- ================= POR QUE ESCOLHER ================= -->
-<section class="bg-gray-50 py-24">
-  <div class="max-w-7xl mx-auto px-6">
-
-    <div class="text-center mb-16">
-      <h2 class="text-3xl font-bold mb-3">
-        Por que escolher nossa plataforma?
-      </h2>
-      <p class="text-gray-600">
-        Oferecemos a melhor experiência para organizadores e participantes
+    {% else %}
+      <p class="text-center text-gray-500">
+        Nenhum evento disponível no momento.
       </p>
-    </div>
+    {% endif %}
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
-
-      <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition hover:-translate-y-1">
-        <div class="text-4xl mb-4">📅</div>
-        <h3 class="font-semibold mb-2">Eventos Verificados</h3>
-        <p class="text-sm text-gray-600">Congressos selecionados e verificados.</p>
-      </div>
-
-      <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition hover:-translate-y-1">
-        <div class="text-4xl mb-4">🔒</div>
-        <h3 class="font-semibold mb-2">Pagamento Seguro</h3>
-        <p class="text-sm text-gray-600">Transações protegidas e confiáveis.</p>
-      </div>
-
-      <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition hover:-translate-y-1">
-        <div class="text-4xl mb-4">👥</div>
-        <h3 class="font-semibold mb-2">Networking de Qualidade</h3>
-        <p class="text-sm text-gray-600">Conexões que geram oportunidades reais.</p>
-      </div>
-
-      <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition hover:-translate-y-1">
-        <div class="text-4xl mb-4">🔍</div>
-        <h3 class="font-semibold mb-2">Fácil Descoberta</h3>
-        <p class="text-sm text-gray-600">Filtros inteligentes e recomendações.</p>
-      </div>
-
-    </div>
   </div>
 </section>
 
@@ -166,8 +132,8 @@
       </h2>
 
       <p class="text-gray-600 max-w-2xl mx-auto mb-10">
-        Junte-se a centenas de organizadores que já confiam na nossa plataforma para
-         gerenciar seus congressos e eventos profissionais.
+        Junte-se a centenas de organizadores que já confiam na nossa plataforma
+        para gerenciar seus congressos e eventos profissionais.
       </p>
 
       <div class="flex justify-center gap-4 mb-10 flex-wrap">
@@ -178,22 +144,14 @@
         </a>
 
         <a href="#"
-           class="border px-8 py-4 rounded-full
+           class="border border-gray-300 px-8 py-4 rounded-full
                   text-sm font-semibold hover:bg-gray-100 transition">
           Ver painel de organizador
         </a>
       </div>
 
-      <div class="flex justify-center gap-8 text-sm text-gray-600 flex-wrap">
-        <span>✔️ Sem taxas de setup</span>
-        <span>✔️ Suporte dedicado</span>
-        <span>✔️ Pagamentos seguros</span>
-      </div>
-
     </div>
   </div>
 </section>
-
-
 
 {% endblock %}

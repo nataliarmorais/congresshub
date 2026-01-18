@@ -1,43 +1,55 @@
 {% extends 'core/base.html' %}
-{% load static %}
 
 {% block title %}Eventos{% endblock %}
 
 {% block content %}
 
-<div class="max-w-7xl mx-auto px-6 py-10">
+<div class="max-w-7xl mx-auto px-6 py-12">
 
-  <h1 class="text-3xl font-bold mb-8">Eventos disponíveis</h1>
+  <h1 class="text-3xl font-bold mb-10 text-center">
+    Eventos disponíveis
+  </h1>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  {% if eventos %}
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
     {% for evento in eventos %}
-      <div class="bg-white rounded-xl shadow overflow-hidden">
+      <div class="bg-white rounded-2xl shadow-sm overflow-hidden
+                  hover:shadow-lg transition">
 
-        <img src="{% static evento.imagem %}"
-             alt="{{ evento.titulo }}"
-             class="w-full h-44 object-cover">
+        {% if evento.imagem %}
+          <img
+            src="{{ evento.imagem.url }}"
+            alt="{{ evento.nome }}"
+            class="w-full h-52 object-cover"
+          >
+        {% endif %}
 
-        <div class="p-4 space-y-2">
+        <div class="p-6 space-y-3">
 
-          <h3 class="font-bold text-lg">{{ evento.titulo }}</h3>
+          <h3 class="font-bold text-xl">
+            {{ evento.nome }}
+          </h3>
 
           <p class="text-sm text-gray-600">
-            {{ evento.subtitulo }}
+            {{ evento.descricao|truncatechars:100 }}
           </p>
 
-          <ul class="text-sm text-gray-500 space-y-1">
-            <li>📅 {{ evento.data }}</li>
+          <ul class="text-sm text-gray-500 space-y-1 pt-2">
+            <li>📅 {{ evento.data|date:"d/m/Y" }}</li>
             <li>📍 {{ evento.local }}</li>
-            <li>👥 {{ evento.disponibilidade }}</li>
+            <li>👥 {{ evento.quantidade_disponivel }} vagas</li>
           </ul>
 
-          <div class="flex justify-between items-center pt-3">
-            <strong class="text-lg">{{ evento.preco }}</strong>
+          <div class="flex justify-between items-center pt-4">
+            <strong class="text-lg">
+              R$ {{ evento.preco }}
+            </strong>
 
             <a href="{% url 'evento_detalhe' evento.id %}"
-               class="bg-blue-900 text-white px-4 py-2 rounded hover:bg-blue-800 transition">
-              Ver detalhes
+               class="bg-blue-900 text-white px-5 py-2.5 rounded-full
+                      text-sm font-semibold hover:bg-blue-800 transition">
+              Ver detalhes →
             </a>
           </div>
 
@@ -46,6 +58,11 @@
     {% endfor %}
 
   </div>
+  {% else %}
+    <p class="text-center text-gray-500">
+      Nenhum evento disponível no momento.
+    </p>
+  {% endif %}
 
 </div>
 
