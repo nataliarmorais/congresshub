@@ -1,134 +1,134 @@
 {% extends 'core/base.html' %}
 {% load static %}
 
-{% block title %}{{ evento.titulo }}{% endblock %}
+{% block title %}{{ evento.nome }} | CongressHub{% endblock %}
 
 {% block content %}
 
-<div class="max-w-7xl mx-auto px-6 py-10">
+<section class="bg-gray-50 py-10">
+  <div class="max-w-7xl mx-auto px-6">
 
     <!-- VOLTAR -->
-    <a href="{% url 'eventos' %}" class="text-sm text-gray-500 hover:underline">
-        ← Voltar para eventos
+    <a href="{% url 'eventos' %}"
+       class="text-sm text-gray-600 hover:text-gray-900 flex items-center gap-2 mb-6">
+      ← Voltar para eventos
     </a>
 
-    <!-- GRID PRINCIPAL -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-6">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
 
-        <!-- COLUNA ESQUERDA -->
-        <div class="lg:col-span-2 space-y-6">
+      <!-- ================= COLUNA PRINCIPAL ================= -->
+      <div class="lg:col-span-2 space-y-8">
 
-            <!-- IMAGEM -->
-            <div class="rounded-xl overflow-hidden shadow">
-                <img src="{% static evento.imagem %}"
-                     class="w-full h-[380px] object-cover"
-                     alt="{{ evento.titulo }}">
-            </div>
+        <!-- IMAGEM DO EVENTO (CORRETA) -->
+        {% if evento.imagem %}
+          <img
+            src="{{ evento.imagem.url }}"
+            alt="{{ evento.nome }}"
+            class="w-full h-[420px] object-cover rounded-xl shadow"
+          >
+        {% else %}
+          <div class="w-full h-[420px] bg-gray-200 rounded-xl flex items-center justify-center">
+            <span class="text-gray-500">Imagem não disponível</span>
+          </div>
+        {% endif %}
 
-            <!-- TÍTULO -->
-            <div>
-                <h1 class="text-3xl font-bold">{{ evento.titulo }}</h1>
-                <p class="text-gray-600 mt-1">{{ evento.subtitulo }}</p>
-            </div>
+        <!-- TÍTULO -->
+        <div>
+          <h1 class="text-3xl font-bold mb-2">
+            {{ evento.nome }}
+          </h1>
+          <p class="text-gray-600">
+            {{ evento.descricao }}
+          </p>
+        </div>
 
-            <!-- SOBRE O EVENTO -->
-            <div class="bg-white rounded-xl shadow p-6 border-l-4 border-blue-900">
-                <h2 class="font-semibold text-lg mb-3">
-                    Sobre o Evento
-                </h2>
+        <!-- SOBRE O EVENTO -->
+        <div class="bg-white rounded-xl border p-6">
+          <h2 class="text-lg font-semibold mb-3">
+            Sobre o evento
+          </h2>
+          <p class="text-gray-600 leading-relaxed">
+            {{ evento.descricao }}
+          </p>
+        </div>
 
-                <p class="text-gray-700 text-sm leading-relaxed">
-                    {{ evento.descricao }}
-                </p>
-            </div>
+        <!-- O QUE VOCÊ VAI ENCONTRAR -->
+        <div class="bg-white rounded-xl border p-6">
+          <h2 class="text-lg font-semibold mb-3">
+            O que você vai encontrar
+          </h2>
 
-            <!-- O QUE VOCÊ VAI ENCONTRAR -->
-            <div class="bg-white rounded-xl shadow p-6">
-                <h2 class="font-semibold text-lg mb-3">
-                    O que você vai encontrar
-                </h2>
+          <ul class="list-disc list-inside text-gray-600 space-y-2">
+            <li>Palestras com especialistas renomados</li>
+            <li>Workshops práticos e conteúdo aplicado</li>
+            <li>Networking com profissionais da área</li>
+            {% if evento.certificado %}
+              <li>Certificado de participação</li>
+            {% endif %}
+          </ul>
+        </div>
 
-                <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
-                    {% for item in evento.o_que_encontrar %}
-                        <li>{{ item }}</li>
-                    {% endfor %}
-                </ul>
-            </div>
+      </div>
+
+      <!-- ================= SIDEBAR ================= -->
+      <aside class="bg-white rounded-xl border p-6 h-fit sticky top-24">
+
+        <div class="space-y-4 text-sm text-gray-600">
+
+          <div class="flex justify-between">
+            <span>📅 Data</span>
+            <span>{{ evento.data }}</span>
+          </div>
+
+          {% if evento.horario %}
+          <div class="flex justify-between">
+            <span>⏰ Horário</span>
+            <span>{{ evento.horario }}</span>
+          </div>
+          {% endif %}
+
+          <div class="flex justify-between">
+            <span>📍 Local</span>
+            <span>{{ evento.local }}</span>
+          </div>
+
+          {% if evento.venue %}
+          <div class="flex justify-between">
+            <span>🏢 Venue</span>
+            <span>{{ evento.venue }}</span>
+          </div>
+          {% endif %}
+
+          <div class="flex justify-between">
+            <span>🎟️ Vagas</span>
+            <span>{{ evento.vagas_disponiveis }}</span>
+          </div>
 
         </div>
 
-        <!-- SIDEBAR DIREITA (STICKY) -->
-        <div class="lg:col-span-1">
+        <div class="border-t my-6"></div>
 
-            <div class="sticky top-24 bg-white rounded-xl shadow p-6 space-y-5">
+        <div class="text-center space-y-4">
+          <p class="text-2xl font-bold">
+            R$ {{ evento.preco }}
+          </p>
 
-                <div class="space-y-4 text-sm text-gray-700">
+          <button
+            class="w-full bg-blue-900 text-white py-3 rounded-full
+                   text-sm font-semibold hover:bg-blue-800 transition">
+            Adicionar ao carrinho
+          </button>
 
-                    <div class="flex items-start gap-3">
-                        📅
-                        <div>
-                            <p class="font-semibold">Data</p>
-                            <p>{{ evento.data }}</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start gap-3">
-                        ⏰
-                        <div>
-                            <p class="font-semibold">Horário</p>
-                            <p>{{ evento.horario }}</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start gap-3">
-                        📍
-                        <div>
-                            <p class="font-semibold">Local</p>
-                            <p>{{ evento.local }}</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start gap-3">
-                        🏢
-                        <div>
-                            <p class="font-semibold">Venue</p>
-                            <p>{{ evento.venue }}</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start gap-3">
-                        👥
-                        <div>
-                            <p class="font-semibold">Disponibilidade</p>
-                            <p>{{ evento.disponibilidade }}</p>
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- INVESTIMENTO -->
-                <div class="bg-gray-50 rounded-lg p-4 border">
-                    <p class="text-xs text-gray-500">Investimento</p>
-                    <p class="text-2xl font-bold">{{ evento.preco }}</p>
-                    <p class="text-xs text-gray-500">por pessoa</p>
-                </div>
-
-                <!-- BOTÃO -->
-                <button
-                    class="w-full bg-blue-900 text-white py-3 rounded-md font-semibold
-                           hover:bg-blue-800 transition flex items-center justify-center gap-2">
-                    🛒 Adicionar ao Carrinho
-                </button>
-
-                <p class="text-xs text-gray-500 text-center">
-                    Pagamento seguro via PIX ou Cartão
-                </p>
-
-            </div>
-
+          <p class="text-xs text-gray-500">
+            Pagamento seguro • Confirmação imediata
+          </p>
         </div>
+
+      </aside>
 
     </div>
-</div>
+
+  </div>
+</section>
 
 {% endblock %}
