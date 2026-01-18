@@ -1,0 +1,233 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Plataforma Web de Congressos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50 text-gray-900">
+
+<!-- HEADER -->
+<header class="bg-white border-b">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-2 font-semibold">
+            <span class="bg-blue-900 text-white w-8 h-8 flex items-center justify-center rounded-md">
+                C
+            </span>
+            Plataforma Web de Congressos
+        </div>
+
+        <nav class="flex items-center gap-3 text-sm">
+            <a href="#"
+               class="bg-blue-900 text-white px-5 py-2 rounded-md font-semibold hover:bg-blue-800 transition">
+                Eventos
+            </a>
+            <a href="{% url 'login' %}"
+               class="bg-blue-900 text-white px-5 py-2 rounded-md font-semibold hover:bg-blue-800 transition">
+                Login
+            </a>
+            <a href="{% url 'cadastro' %}"
+               class="bg-blue-900 text-white px-5 py-2 rounded-md font-semibold hover:bg-blue-800 transition">
+                Cadastrar
+            </a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="text-center py-16 bg-white">
+    <h1 class="text-4xl font-bold mb-4">
+        Descubra os Melhores Congressos
+    </h1>
+    <p class="text-gray-600 max-w-2xl mx-auto leading-relaxed">
+        Conecte-se com profissionais, expanda conhecimentos e participe de eventos
+        que transformam carreiras.
+    </p>
+</section>
+
+<!-- CARDS -->
+<section class="max-w-7xl mx-auto px-6 pb-20">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- CARD 1 -->
+        <div class="bg-white rounded-xl shadow border overflow-hidden hover:-translate-y-2 transition">
+            <div class="h-48 w-full overflow-hidden">
+                <img src="{% static 'core/img/modern-tech-conference.png' %}" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5">
+                <h3 class="font-semibold text-lg mb-2">Congresso Internacional de Tecnologia</h3>
+                <p class="text-sm text-gray-600 mb-4">
+                    Tendências em IA, Cloud Computing e desenvolvimento moderno.
+                </p>
+                <ul class="text-sm text-gray-500 space-y-1">
+                    <li>📅 15–17 Mar 2026</li>
+                    <li>📍 São Paulo, SP</li>
+                    <li>👥 250 vagas</li>
+                    <li>🎥 Presencial</li>
+                    <li>📜 Certificado incluso</li>
+                </ul>
+                <div class="flex justify-between items-center mt-6">
+                    <strong class="text-xl">R$ 599,00</strong>
+                    <a href="{% url 'evento_detalhe' 1 %}"
+                       class="bg-blue-900 text-white px-4 py-2 rounded-md font-semibold hover:bg-blue-800 transition">
+                        Ver detalhes
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="bg-white rounded-xl shadow border overflow-hidden hover:-translate-y-2 transition">
+            <div class="h-48 w-full overflow-hidden">
+                <img src="{% static 'core/img/healthcare-innovation-forum.png' %}" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5">
+                <h3 class="font-semibold text-lg mb-2">Fórum de Inovação em Saúde</h3>
+                <p class="text-sm text-gray-600 mb-4">
+                    Tecnologia e inovação conectando profissionais da saúde.
+                </p>
+                <ul class="text-sm text-gray-500 space-y-1">
+                    <li>📅 22–23 Mar 2026</li>
+                    <li>📍 Rio de Janeiro, RJ</li>
+                    <li>👥 180 vagas</li>
+                    <li>🎥 Presencial</li>
+                    <li>📜 Certificado incluso</li>
+                </ul>
+                <div class="flex justify-between items-center mt-6">
+                    <strong class="text-xl">R$ 749,00</strong>
+                    <a href="{% url 'evento_detalhe' 2 %}"
+                       class="bg-blue-900 text-white px-4 py-2 rounded-md font-semibold hover:bg-blue-800 transition">
+                        Ver detalhes
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="bg-white rounded-xl shadow border overflow-hidden hover:-translate-y-2 transition">
+            <div class="h-48 w-full overflow-hidden">
+                <img src="{% static 'core/img/modern-tech-conference.png' %}" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5">
+                <h3 class="font-semibold text-lg mb-2">Seminário de Marketing Digital</h3>
+                <p class="text-sm text-gray-600 mb-4">
+                    Estratégias digitais para crescimento e engajamento.
+                </p>
+                <ul class="text-sm text-gray-500 space-y-1">
+                    <li>📅 5–6 Abr 2026</li>
+                    <li>📍 Belo Horizonte, MG</li>
+                    <li>👥 320 vagas</li>
+                    <li>🎥 Presencial</li>
+                    <li>📜 Certificado incluso</li>
+                </ul>
+                <div class="flex justify-between items-center mt-6">
+                    <strong class="text-xl">R$ 449,00</strong>
+                    <a href="{% url 'evento_detalhe' 3 %}"
+                       class="bg-blue-900 text-white px-4 py-2 rounded-md font-semibold hover:bg-blue-800 transition">
+                        Ver detalhes
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="bg-white rounded-xl shadow border overflow-hidden hover:-translate-y-2 transition">
+            <div class="h-48 w-full overflow-hidden">
+                <img src="{% static 'core/img/sustainability-congress.jpg' %}" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5">
+                <h3 class="font-semibold text-lg mb-2">Congresso de Sustentabilidade</h3>
+                <p class="text-sm text-gray-600 mb-4">
+                    Práticas sustentáveis e responsabilidade ambiental.
+                </p>
+                <ul class="text-sm text-gray-500 space-y-1">
+                    <li>📅 12–14 Abr 2026</li>
+                    <li>📍 Curitiba, PR</li>
+                    <li>👥 200 vagas</li>
+                    <li>🎥 Presencial</li>
+                    <li>📜 Certificado incluso</li>
+                </ul>
+                <div class="flex justify-between items-center mt-6">
+                    <strong class="text-xl">R$ 529,00</strong>
+                    <a href="{% url 'evento_detalhe' 4 %}"
+                       class="bg-blue-900 text-white px-4 py-2 rounded-md font-semibold hover:bg-blue-800 transition">
+                        Ver detalhes
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CARD 5 -->
+        <div class="bg-white rounded-xl shadow border overflow-hidden hover:-translate-y-2 transition">
+            <div class="h-48 w-full overflow-hidden">
+                <img src="{% static 'core/img/entrepreneurship-summit.jpg' %}" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5">
+                <h3 class="font-semibold text-lg mb-2">Summit de Empreendedorismo</h3>
+                <p class="text-sm text-gray-600 mb-4">
+                    Conectando empreendedores, investidores e mentores.
+                </p>
+                <ul class="text-sm text-gray-500 space-y-1">
+                    <li>📅 20–21 Abr 2026</li>
+                    <li>📍 Brasília, DF</li>
+                    <li>👥 150 vagas</li>
+                    <li>🎥 Presencial</li>
+                    <li>📜 Certificado incluso</li>
+                </ul>
+                <div class="flex justify-between items-center mt-6">
+                    <strong class="text-xl">R$ 679,00</strong>
+                    <a href="{% url 'evento_detalhe' 5 %}"
+                       class="bg-blue-900 text-white px-4 py-2 rounded-md font-semibold hover:bg-blue-800 transition">
+                        Ver detalhes
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CARD 6 -->
+        <div class="bg-white rounded-xl shadow border overflow-hidden hover:-translate-y-2 transition">
+            <div class="h-48 w-full overflow-hidden">
+                <img src="{% static 'core/img/digital-education-congress.jpg' %}" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5">
+                <h3 class="font-semibold text-lg mb-2">Congresso de Educação Digital</h3>
+                <p class="text-sm text-gray-600 mb-4">
+                    Transformação digital no ensino e aprendizagem moderna.
+                </p>
+                <ul class="text-sm text-gray-500 space-y-1">
+                    <li>📅 28–30 Abr 2026</li>
+                    <li>📍 Porto Alegre, RS</li>
+                    <li>👥 280 vagas</li>
+                    <li>🎥 Presencial</li>
+                    <li>📜 Certificado incluso</li>
+                </ul>
+                <div class="flex justify-between items-center mt-6">
+                    <strong class="text-xl">R$ 499,00</strong>
+                    <a href="{% url 'evento_detalhe' 6 %}"
+                       class="bg-blue-900 text-white px-4 py-2 rounded-md font-semibold hover:bg-blue-800 transition">
+                        Ver detalhes
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t bg-white">
+    <div class="max-w-7xl mx-auto px-6 py-6 flex justify-between text-sm text-gray-500">
+        <span class="flex items-center gap-2 font-semibold">
+            <span class="bg-blue-900 text-white w-6 h-6 flex items-center justify-center rounded-md text-xs">
+                C
+            </span>
+            Plataforma Web de Congressos
+        </span>
+        <span>© 2026 Todos os direitos reservados</span>
+    </div>
+</footer>
+
+</body>
+</html>

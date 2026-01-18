@@ -67,3 +67,31 @@ def eventos(request):
 def logout_view(request):
     logout(request)
     return redirect('login')
+def evento_detalhe(request, id):
+    eventos = {
+        1: {
+            "titulo": "Congresso Internacional de Tecnologia",
+            "descricao": "Um evento completo sobre IA, Cloud Computing e desenvolvimento moderno.",
+            "data": "15–17 Mar 2026",
+            "local": "São Paulo, SP",
+            "formato": "Presencial",
+            "certificado": "Sim",
+            "preco": "R$ 599,00",
+        },
+        2: {
+            "titulo": "Fórum de Inovação em Saúde",
+            "descricao": "Tecnologia e inovação conectando profissionais da área da saúde.",
+            "data": "22–23 Mar 2026",
+            "local": "Rio de Janeiro, RJ",
+            "formato": "Presencial",
+            "certificado": "Sim",
+            "preco": "R$ 749,00",
+        },
+    }
+
+    evento = eventos.get(id)
+
+    return render(request, 'core/evento_detalhe.html', {
+        'evento': evento
+    })
+
