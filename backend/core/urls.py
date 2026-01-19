@@ -1,5 +1,6 @@
 ﻿from django.urls import path
 from . import views
+from django.contrib.auth import views as auth_views
 
 urlpatterns = [
     # ======================
@@ -15,6 +16,38 @@ urlpatterns = [
     path('login/', views.login_view, name='login'),
     path('cadastro/', views.cadastro, name='cadastro'),
     path('logout/', views.logout_view, name='logout'),
+
+    # ======================
+    # RESET DE SENHA (DJANGO AUTH)
+    # ======================
+    path(
+        'senha/reset/',
+        auth_views.PasswordResetView.as_view(
+            template_name='core/reset_email.html'
+        ),
+        name='password_reset'
+    ),
+    path(
+        'senha/reset/enviado/',
+        auth_views.PasswordResetDoneView.as_view(
+            template_name='core/reset_feito.html'
+        ),
+        name='password_reset_done'
+    ),
+    path(
+        'senha/reset/<uidb64>/<token>/',
+        auth_views.PasswordResetConfirmView.as_view(
+            template_name='core/reset_confirmado.html'
+        ),
+        name='password_reset_confirm'
+    ),
+    path(
+        'senha/reset/concluido/',
+        auth_views.PasswordResetCompleteView.as_view(
+            template_name='core/reset_concluido.html'
+        ),
+        name='password_reset_complete'
+    ),
 
     # ======================
     # ÁREA LOGADA / ORGANIZADORES
