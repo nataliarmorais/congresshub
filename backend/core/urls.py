@@ -1,5 +1,8 @@
 ﻿from django.urls import path
 from . import views
+from django.urls import path, include
+from django.contrib import admin
+
 
 urlpatterns = [
     # ======================
@@ -26,4 +29,6 @@ urlpatterns = [
     # CARRINHO
     # ======================
     path('carrinho/', views.carrinho, name='carrinho'),
+    path("admin/", admin.site.urls),
+    path("accounts/", include("django.contrib.auth.urls")),
 ]
