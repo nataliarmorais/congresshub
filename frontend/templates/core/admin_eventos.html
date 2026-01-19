@@ -1,0 +1,175 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Gerenciar Eventos{% endblock %}
+
+{% block content %}
+<style>
+    .admin-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+    .btn-criar {
+        background-color: #007bff;
+        color: white;
+        padding: 10px 20px;
+        text-decoration: none;
+        border-radius: 5px;
+    }
+    .alert {
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+    }
+    .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+    .alert-error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+    .table-responsive {
+        overflow-x: auto;
+    }
+    .eventos-table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: white;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .eventos-table thead tr {
+        background-color: #f8f9fa;
+        border-bottom: 2px solid #dee2e6;
+    }
+    .eventos-table th,
+    .eventos-table td {
+        padding: 15px;
+        text-align: left;
+    }
+    .eventos-table tbody tr {
+        border-bottom: 1px solid #dee2e6;
+    }
+    .badge {
+        padding: 5px 10px;
+        border-radius: 3px;
+        display: inline-block;
+    }
+    .badge-presencial {
+        background-color: #e3f2fd;
+        color: #1976d2;
+    }
+    .badge-online {
+        background-color: #f3e5f5;
+        color: #7b1fa2;
+    }
+    .badge-hibrido {
+        background-color: #fff3e0;
+        color: #f57c00;
+    }
+    .badge-ativo {
+        background-color: #d4edda;
+        color: #155724;
+    }
+    .badge-cancelado {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+    .badge-finalizado {
+        background-color: #fff3cd;
+        color: #856404;
+    }
+    .text-center {
+        text-align: center;
+    }
+    .empty-state {
+        text-align: center;
+        padding: 40px;
+        background-color: #f8f9fa;
+        border-radius: 5px;
+    }
+    .empty-state p {
+        color: #6c757d;
+        margin-bottom: 20px;
+    }
+    .action-link {
+        text-decoration: none;
+        margin-right: 10px;
+    }
+    .action-link.ver {
+        color: #17a2b8;
+    }
+    .action-link.editar {
+        color: #ffc107;
+    }
+</style>
+
+<div class="container" style="margin-top: 80px; padding: 20px;">
+    <div class="admin-header">
+        <h2>Gerenciar Eventos</h2>
+        <a href="{% url 'criar_evento' %}" class="btn-criar">
+            Criar Novo Evento
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert {% if message.tags == 'success' %}alert-success{% else %}alert-error{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% if eventos %}
+        <div class="table-responsive">
+            <table class="eventos-table">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Data</th>
+                        <th>Horário</th>
+                        <th>Local</th>
+                        <th class="text-center">Formato</th>
+                        <th class="text-center">Status</th>
+                        <th class="text-center">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for evento in eventos %}
+                        <tr>
+                            <td>{{ evento.nome }}</td>
+                            <td>{{ evento.data|date:"d/m/Y" }}</td>
+                            <td>{{ evento.horario|time:"H:i" }}</td>
+                            <td>{{ evento.local }}</td>
+                            <td class="text-center">
+                                <span class="badge badge-{{ evento.formato }}">
+                                    {{ evento.get_formato_display }}
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge badge-{{ evento.status }}">
+                                    {{ evento.get_status_display }}
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <a href="{% url 'evento_detalhe' evento.id %}" class="action-link ver">Ver</a>
+                                <a href="{% url 'editar_evento' evento.id %}" class="action-link editar">Editar</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>Nenhum evento cadastrado ainda.</p>
+            <a href="{% url 'criar_evento' %}" class="btn-criar">
+                Criar Primeiro Evento
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

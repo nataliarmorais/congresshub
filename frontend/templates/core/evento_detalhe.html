@@ -1,38 +1,134 @@
+{% extends 'core/base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ evento.titulo }}</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
 
-<body class="bg-gray-50 text-gray-900">
+{% block title %}{{ evento.nome }} | CongressHub{% endblock %}
 
-<section class="max-w-4xl mx-auto px-6 py-16 bg-white mt-10 rounded-xl shadow">
+{% block content %}
 
-    <h1 class="text-3xl font-bold mb-4">{{ evento.titulo }}</h1>
+<section class="bg-gray-50 py-10">
+  <div class="max-w-7xl mx-auto px-6">
 
-    <p class="text-gray-600 mb-6">
-        {{ evento.descricao }}
-    </p>
+    <!-- VOLTAR -->
+    <a href="{% url 'eventos' %}"
+       class="text-sm text-gray-600 hover:text-gray-900 flex items-center gap-2 mb-6">
+      ← Voltar para eventos
+    </a>
 
-    <ul class="space-y-2 text-gray-700 mb-6">
-        <li>📅 {{ evento.data }}</li>
-        <li>📍 {{ evento.local }}</li>
-        <li>🎥 {{ evento.formato }}</li>
-        <li>📜 Certificado: {{ evento.certificado }}</li>
-    </ul>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
 
-    <div class="flex justify-between items-center mt-8">
-        <strong class="text-2xl">{{ evento.preco }}</strong>
+      <!-- ================= COLUNA PRINCIPAL ================= -->
+      <div class="lg:col-span-2 space-y-8">
 
-        <button class="bg-blue-900 text-white px-6 py-3 rounded-md font-semibold hover:bg-blue-800 transition">
-            Inscrever-se
-        </button>
+        <!-- IMAGEM DO EVENTO (CORRETA) -->
+        {% if evento.imagem %}
+          <img
+            src="{{ evento.imagem.url }}"
+            alt="{{ evento.nome }}"
+            class="w-full h-[420px] object-cover rounded-xl shadow"
+          >
+        {% else %}
+          <div class="w-full h-[420px] bg-gray-200 rounded-xl flex items-center justify-center">
+            <span class="text-gray-500">Imagem não disponível</span>
+          </div>
+        {% endif %}
+
+        <!-- TÍTULO -->
+        <div>
+          <h1 class="text-3xl font-bold mb-2">
+            {{ evento.nome }}
+          </h1>
+          <p class="text-gray-600">
+            {{ evento.descricao }}
+          </p>
+        </div>
+
+        <!-- SOBRE O EVENTO -->
+        <div class="bg-white rounded-xl border p-6">
+          <h2 class="text-lg font-semibold mb-3">
+            Sobre o evento
+          </h2>
+          <p class="text-gray-600 leading-relaxed">
+            {{ evento.descricao }}
+          </p>
+        </div>
+
+        <!-- O QUE VOCÊ VAI ENCONTRAR -->
+        <div class="bg-white rounded-xl border p-6">
+          <h2 class="text-lg font-semibold mb-3">
+            O que você vai encontrar
+          </h2>
+
+          <ul class="list-disc list-inside text-gray-600 space-y-2">
+            <li>Palestras com especialistas renomados</li>
+            <li>Workshops práticos e conteúdo aplicado</li>
+            <li>Networking com profissionais da área</li>
+            {% if evento.certificado %}
+              <li>Certificado de participação</li>
+            {% endif %}
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- ================= SIDEBAR ================= -->
+      <aside class="bg-white rounded-xl border p-6 h-fit sticky top-24">
+
+        <div class="space-y-4 text-sm text-gray-600">
+
+          <div class="flex justify-between">
+            <span>📅 Data</span>
+            <span>{{ evento.data }}</span>
+          </div>
+
+          {% if evento.horario %}
+          <div class="flex justify-between">
+            <span>⏰ Horário</span>
+            <span>{{ evento.horario }}</span>
+          </div>
+          {% endif %}
+
+          <div class="flex justify-between">
+            <span>📍 Local</span>
+            <span>{{ evento.local }}</span>
+          </div>
+
+          {% if evento.venue %}
+          <div class="flex justify-between">
+            <span>🏢 Venue</span>
+            <span>{{ evento.venue }}</span>
+          </div>
+          {% endif %}
+
+          <div class="flex justify-between">
+            <span>🎟️ Vagas</span>
+            <span>{{ evento.vagas_disponiveis }}</span>
+          </div>
+
+        </div>
+
+        <div class="border-t my-6"></div>
+
+        <div class="text-center space-y-4">
+          <p class="text-2xl font-bold">
+            R$ {{ evento.preco }}
+          </p>
+
+          <button
+            class="w-full bg-blue-900 text-white py-3 rounded-full
+                   text-sm font-semibold hover:bg-blue-800 transition">
+            Adicionar ao carrinho
+          </button>
+
+          <p class="text-xs text-gray-500">
+            Pagamento seguro • Confirmação imediata
+          </p>
+        </div>
+
+      </aside>
+
     </div>
 
+  </div>
 </section>
 
-</body>
-</html>
+{% endblock %}
