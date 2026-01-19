@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro | CongressHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+
+    <div class="w-full max-w-md">
+        <a href="{% url 'home' %}"
+   class="flex items-center justify-center mb-8 gap-3 group">
+
+    <div class="w-10 h-10 bg-blue-900 text-white flex items-center justify-center rounded-lg font-bold shadow-lg text-xl
+                group-hover:bg-blue-800 transition">
+        C
+    </div>
+
+    <span class="text-xl font-semibold text-slate-900 group-hover:text-blue-900 transition">
+        CongressHub
+    </span>
+</a>
+
+
+        <div class="bg-white rounded-2xl shadow-xl border border-gray-100 p-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2 text-center">Crie sua conta</h2>
+            <p class="text-sm text-gray-500 mb-8 text-center">Preencha os dados abaixo para participar dos eventos</p>
+
+            {% if error %}
+            <div class="mb-6 text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg p-3 flex items-center gap-2">
+                <span class="font-bold">⚠️</span> {{ error }}
+            </div>
+            {% endif %}
+
+            <form method="POST" class="space-y-5">
+                {% csrf_token %}
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Nome de Usuário</label>
+                    <input type="text" name="username" required placeholder="Ex: joaosilva"
+                        class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-900 focus:border-transparent outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">E-mail</label>
+                    <input type="email" name="email" required placeholder="seu@email.com"
+                        class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-900 focus:border-transparent outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Senha</label>
+                    <input type="password" name="password" required placeholder="••••••••"
+                        class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-900 focus:border-transparent outline-none">
+                </div>
+
+                <button type="submit" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-semibold py-3 rounded-lg shadow-md transition-all mt-2">
+                    Finalizar Cadastro
+                </button>
+            </form>
+
+            <div class="mt-8 text-center text-sm text-gray-600 border-t pt-6">
+                Já possui uma conta? 
+                <a href="{% url 'login' %}" class="font-bold text-blue-900 hover:underline">Faça login</a>
+            </div>
+
+            <div class="mt-4 text-center text-sm">
+                <a href="{% url 'home' %}" class="text-gray-400 hover:text-gray-600">← Voltar para o início</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

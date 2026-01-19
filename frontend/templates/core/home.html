@@ -1,233 +1,157 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Plataforma Web de Congressos</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
+{% extends 'core/base.html' %}
 
-<body class="bg-gray-50 text-gray-900">
+{% block title %}Home | CongressHub{% endblock %}
 
-<!-- HEADER -->
-<header class="bg-white border-b">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-        <div class="flex items-center gap-2 font-semibold">
-            <span class="bg-blue-900 text-white w-8 h-8 flex items-center justify-center rounded-md">
-                C
-            </span>
-            Plataforma Web de Congressos
-        </div>
+{% block content %}
 
-        <nav class="flex items-center gap-3 text-sm">
-            <a href="#"
-               class="bg-blue-900 text-white px-5 py-2 rounded-md font-semibold hover:bg-blue-800 transition">
-                Eventos
-            </a>
-            <a href="{% url 'login' %}"
-               class="bg-blue-900 text-white px-5 py-2 rounded-md font-semibold hover:bg-blue-800 transition">
-                Login
-            </a>
-            <a href="{% url 'cadastro' %}"
-               class="bg-blue-900 text-white px-5 py-2 rounded-md font-semibold hover:bg-blue-800 transition">
-                Cadastrar
-            </a>
-        </nav>
+<!-- ================= HERO ================= -->
+<section class="relative bg-gray-50 overflow-hidden">
+  <div class="absolute inset-0
+    bg-[linear-gradient(to_right,#e5e7eb_1px,transparent_1px),
+        linear-gradient(to_bottom,#e5e7eb_1px,transparent_1px)]
+    bg-[size:40px_40px] opacity-40"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 py-28 text-center">
+
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-8
+      bg-white rounded-full shadow text-sm text-slate-700">
+      ✨ <span class="font-medium">Mais de 2.500 eventos realizados com sucesso</span>
     </div>
-</header>
 
-<!-- HERO -->
-<section class="text-center py-16 bg-white">
-    <h1 class="text-4xl font-bold mb-4">
-        Descubra os Melhores Congressos
+    <h1 class="text-6xl md:text-7xl font-extrabold leading-tight mb-8">
+      Descubra congressos que<br>
+      <span class="text-slate-500">transformam carreiras</span>
     </h1>
-    <p class="text-gray-600 max-w-2xl mx-auto leading-relaxed">
-        Conecte-se com profissionais, expanda conhecimentos e participe de eventos
-        que transformam carreiras.
+
+    <p class="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto mb-12">
+      A plataforma completa para encontrar, gerenciar e participar de eventos
+      profissionais de alto nível em todo o Brasil.
     </p>
+
+    <div class="flex justify-center gap-4 flex-wrap mb-16">
+      <a href="{% url 'eventos' %}"
+         class="bg-blue-900 text-white px-8 py-4 rounded-full
+                text-sm font-semibold hover:bg-blue-800 transition shadow-sm">
+        Explorar eventos →
+      </a>
+
+      <a href="#organizador"
+         class="border border-gray-300 px-8 py-4 rounded-full
+                text-sm font-semibold hover:bg-gray-100 transition">
+        Sou organizador
+      </a>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-10">
+      <div>
+        <p class="text-4xl font-extrabold">2.500+</p>
+        <p class="text-sm text-gray-600">Eventos realizados</p>
+      </div>
+      <div>
+        <p class="text-4xl font-extrabold">150K+</p>
+        <p class="text-sm text-gray-600">Participantes ativos</p>
+      </div>
+      <div>
+        <p class="text-4xl font-extrabold">98%</p>
+        <p class="text-sm text-gray-600">Satisfação</p>
+      </div>
+      <div>
+        <p class="text-4xl font-extrabold">45+</p>
+        <p class="text-sm text-gray-600">Cidades</p>
+      </div>
+    </div>
+
+  </div>
 </section>
 
-<!-- CARDS -->
-<section class="max-w-7xl mx-auto px-6 pb-20">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- ================= EVENTOS EM DESTAQUE ================= -->
+<section class="bg-white py-20">
+  <div class="max-w-7xl mx-auto px-6">
 
-        <!-- CARD 1 -->
-        <div class="bg-white rounded-xl shadow border overflow-hidden hover:-translate-y-2 transition">
-            <div class="h-48 w-full overflow-hidden">
-                <img src="{% static 'core/img/modern-tech-conference.png' %}" class="w-full h-full object-cover">
-            </div>
-            <div class="p-5">
-                <h3 class="font-semibold text-lg mb-2">Congresso Internacional de Tecnologia</h3>
-                <p class="text-sm text-gray-600 mb-4">
-                    Tendências em IA, Cloud Computing e desenvolvimento moderno.
-                </p>
-                <ul class="text-sm text-gray-500 space-y-1">
-                    <li>📅 15–17 Mar 2026</li>
-                    <li>📍 São Paulo, SP</li>
-                    <li>👥 250 vagas</li>
-                    <li>🎥 Presencial</li>
-                    <li>📜 Certificado incluso</li>
-                </ul>
-                <div class="flex justify-between items-center mt-6">
-                    <strong class="text-xl">R$ 599,00</strong>
-                    <a href="{% url 'evento_detalhe' 1 %}"
-                       class="bg-blue-900 text-white px-4 py-2 rounded-md font-semibold hover:bg-blue-800 transition">
-                        Ver detalhes
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- CARD 2 -->
-        <div class="bg-white rounded-xl shadow border overflow-hidden hover:-translate-y-2 transition">
-            <div class="h-48 w-full overflow-hidden">
-                <img src="{% static 'core/img/healthcare-innovation-forum.png' %}" class="w-full h-full object-cover">
-            </div>
-            <div class="p-5">
-                <h3 class="font-semibold text-lg mb-2">Fórum de Inovação em Saúde</h3>
-                <p class="text-sm text-gray-600 mb-4">
-                    Tecnologia e inovação conectando profissionais da saúde.
-                </p>
-                <ul class="text-sm text-gray-500 space-y-1">
-                    <li>📅 22–23 Mar 2026</li>
-                    <li>📍 Rio de Janeiro, RJ</li>
-                    <li>👥 180 vagas</li>
-                    <li>🎥 Presencial</li>
-                    <li>📜 Certificado incluso</li>
-                </ul>
-                <div class="flex justify-between items-center mt-6">
-                    <strong class="text-xl">R$ 749,00</strong>
-                    <a href="{% url 'evento_detalhe' 2 %}"
-                       class="bg-blue-900 text-white px-4 py-2 rounded-md font-semibold hover:bg-blue-800 transition">
-                        Ver detalhes
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- CARD 3 -->
-        <div class="bg-white rounded-xl shadow border overflow-hidden hover:-translate-y-2 transition">
-            <div class="h-48 w-full overflow-hidden">
-                <img src="{% static 'core/img/modern-tech-conference.png' %}" class="w-full h-full object-cover">
-            </div>
-            <div class="p-5">
-                <h3 class="font-semibold text-lg mb-2">Seminário de Marketing Digital</h3>
-                <p class="text-sm text-gray-600 mb-4">
-                    Estratégias digitais para crescimento e engajamento.
-                </p>
-                <ul class="text-sm text-gray-500 space-y-1">
-                    <li>📅 5–6 Abr 2026</li>
-                    <li>📍 Belo Horizonte, MG</li>
-                    <li>👥 320 vagas</li>
-                    <li>🎥 Presencial</li>
-                    <li>📜 Certificado incluso</li>
-                </ul>
-                <div class="flex justify-between items-center mt-6">
-                    <strong class="text-xl">R$ 449,00</strong>
-                    <a href="{% url 'evento_detalhe' 3 %}"
-                       class="bg-blue-900 text-white px-4 py-2 rounded-md font-semibold hover:bg-blue-800 transition">
-                        Ver detalhes
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- CARD 4 -->
-        <div class="bg-white rounded-xl shadow border overflow-hidden hover:-translate-y-2 transition">
-            <div class="h-48 w-full overflow-hidden">
-                <img src="{% static 'core/img/sustainability-congress.jpg' %}" class="w-full h-full object-cover">
-            </div>
-            <div class="p-5">
-                <h3 class="font-semibold text-lg mb-2">Congresso de Sustentabilidade</h3>
-                <p class="text-sm text-gray-600 mb-4">
-                    Práticas sustentáveis e responsabilidade ambiental.
-                </p>
-                <ul class="text-sm text-gray-500 space-y-1">
-                    <li>📅 12–14 Abr 2026</li>
-                    <li>📍 Curitiba, PR</li>
-                    <li>👥 200 vagas</li>
-                    <li>🎥 Presencial</li>
-                    <li>📜 Certificado incluso</li>
-                </ul>
-                <div class="flex justify-between items-center mt-6">
-                    <strong class="text-xl">R$ 529,00</strong>
-                    <a href="{% url 'evento_detalhe' 4 %}"
-                       class="bg-blue-900 text-white px-4 py-2 rounded-md font-semibold hover:bg-blue-800 transition">
-                        Ver detalhes
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- CARD 5 -->
-        <div class="bg-white rounded-xl shadow border overflow-hidden hover:-translate-y-2 transition">
-            <div class="h-48 w-full overflow-hidden">
-                <img src="{% static 'core/img/entrepreneurship-summit.jpg' %}" class="w-full h-full object-cover">
-            </div>
-            <div class="p-5">
-                <h3 class="font-semibold text-lg mb-2">Summit de Empreendedorismo</h3>
-                <p class="text-sm text-gray-600 mb-4">
-                    Conectando empreendedores, investidores e mentores.
-                </p>
-                <ul class="text-sm text-gray-500 space-y-1">
-                    <li>📅 20–21 Abr 2026</li>
-                    <li>📍 Brasília, DF</li>
-                    <li>👥 150 vagas</li>
-                    <li>🎥 Presencial</li>
-                    <li>📜 Certificado incluso</li>
-                </ul>
-                <div class="flex justify-between items-center mt-6">
-                    <strong class="text-xl">R$ 679,00</strong>
-                    <a href="{% url 'evento_detalhe' 5 %}"
-                       class="bg-blue-900 text-white px-4 py-2 rounded-md font-semibold hover:bg-blue-800 transition">
-                        Ver detalhes
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- CARD 6 -->
-        <div class="bg-white rounded-xl shadow border overflow-hidden hover:-translate-y-2 transition">
-            <div class="h-48 w-full overflow-hidden">
-                <img src="{% static 'core/img/digital-education-congress.jpg' %}" class="w-full h-full object-cover">
-            </div>
-            <div class="p-5">
-                <h3 class="font-semibold text-lg mb-2">Congresso de Educação Digital</h3>
-                <p class="text-sm text-gray-600 mb-4">
-                    Transformação digital no ensino e aprendizagem moderna.
-                </p>
-                <ul class="text-sm text-gray-500 space-y-1">
-                    <li>📅 28–30 Abr 2026</li>
-                    <li>📍 Porto Alegre, RS</li>
-                    <li>👥 280 vagas</li>
-                    <li>🎥 Presencial</li>
-                    <li>📜 Certificado incluso</li>
-                </ul>
-                <div class="flex justify-between items-center mt-6">
-                    <strong class="text-xl">R$ 499,00</strong>
-                    <a href="{% url 'evento_detalhe' 6 %}"
-                       class="bg-blue-900 text-white px-4 py-2 rounded-md font-semibold hover:bg-blue-800 transition">
-                        Ver detalhes
-                    </a>
-                </div>
-            </div>
-        </div>
-
+    <div class="text-center mb-14">
+      <h2 class="text-3xl font-bold mb-3">Eventos em destaque</h2>
+      <p class="text-gray-600">
+        Confira os congressos mais aguardados e garanta sua vaga
+      </p>
     </div>
+
+    {% if eventos %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {% for evento in eventos %}
+      <div class="bg-white rounded-2xl border shadow-sm hover:shadow-lg transition overflow-hidden">
+
+        {% if evento.imagem %}
+          <img src="{{ evento.imagem.url }}" class="w-full h-48 object-cover">
+        {% endif %}
+
+        <div class="p-6 space-y-2">
+          <h3 class="font-bold text-lg">{{ evento.nome }}</h3>
+
+          {% if evento.descricao %}
+          <p class="text-sm text-gray-600">
+            {{ evento.descricao|truncatechars:90 }}
+          </p>
+          {% endif %}
+
+          <ul class="text-sm text-gray-500 pt-2 space-y-1">
+            <li>📅 {{ evento.data }}</li>
+            <li>📍 {{ evento.local }}</li>
+            <li>🎟️ {{ evento.vagas_disponiveis }} vagas</li>
+          </ul>
+        </div>
+
+        <div class="border-t px-6 py-4 flex justify-between items-center">
+          <p class="font-bold">R$ {{ evento.preco }}</p>
+
+          <a href="{% url 'evento_detalhe' evento.id %}"
+             class="bg-blue-900 text-white px-6 py-3 rounded-full
+                    text-sm font-semibold hover:bg-blue-800 transition">
+            Ver detalhes →
+          </a>
+        </div>
+
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+      <p class="text-center text-gray-500">
+        Nenhum evento disponível no momento.
+      </p>
+    {% endif %}
+
+  </div>
 </section>
 
-<!-- FOOTER -->
-<footer class="border-t bg-white">
-    <div class="max-w-7xl mx-auto px-6 py-6 flex justify-between text-sm text-gray-500">
-        <span class="flex items-center gap-2 font-semibold">
-            <span class="bg-blue-900 text-white w-6 h-6 flex items-center justify-center rounded-md text-xs">
-                C
-            </span>
-            Plataforma Web de Congressos
-        </span>
-        <span>© 2026 Todos os direitos reservados</span>
-    </div>
-</footer>
+<!-- ================= CTA ORGANIZADOR ================= -->
+<section id="organizador" class="bg-gray-100 py-24">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="bg-white rounded-2xl shadow-xl px-12 py-16 text-center">
 
-</body>
-</html>
+      <h2 class="text-3xl font-bold mb-4">
+        Pronto para organizar seu evento?
+      </h2>
+
+      <p class="text-gray-600 max-w-2xl mx-auto mb-10">
+        Junte-se a centenas de organizadores que já confiam na nossa plataforma
+        para gerenciar seus congressos e eventos profissionais.
+      </p>
+
+      <div class="flex justify-center gap-4 mb-10 flex-wrap">
+        <a href="#"
+           class="bg-blue-900 text-white px-8 py-4 rounded-full
+                  text-sm font-semibold hover:bg-blue-800 transition">
+          Começar agora →
+        </a>
+
+        <a href="#"
+           class="border border-gray-300 px-8 py-4 rounded-full
+                  text-sm font-semibold hover:bg-gray-100 transition">
+          Ver painel de organizador
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

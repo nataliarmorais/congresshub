@@ -1,0 +1,8 @@
+<h2>Recuperar Senha</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.email.label_tag }}
+    {{ form.email }}
+    <button type="submit">Enviar link</button>
+</form>
