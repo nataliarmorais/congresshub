@@ -59,4 +59,10 @@ urlpatterns = [
     # CARRINHO
     # ======================
     path('carrinho/', views.carrinho, name='carrinho'),
+    
+    path(
+    "carrinho/remover/<int:event_id>/",
+    views.remove_from_cart,
+    name="remove_from_cart"
+),
 ]

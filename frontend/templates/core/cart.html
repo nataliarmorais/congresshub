@@ -1,0 +1,15 @@
+{% for item in cart.values %}
+<div class="flex justify-between border-b py-2">
+    <div>
+        <p class="font-semibold">{{ item.nome }}</p>
+        <p class="text-sm text-gray-500">
+            {{ item.quantidade }} × R$ {{ item.preco }}
+        </p>
+    </div>
+    <p class="font-bold">R$ {{ item.subtotal }}</p>
+</div>
+{% endfor %}
+
+<div class="mt-6 text-right text-xl font-bold">
+    Total: R$ {{ total }}
+</div>
