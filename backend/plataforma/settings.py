@@ -121,7 +121,7 @@ LOGOUT_REDIRECT_URL = "/login/"
 
 
 # ======================================================
-# ALLAUTH
+# ALLAUTH (NOVO PADRÃO – SEM WARNINGS)
 # ======================================================
 SITE_ID = 1
 
@@ -136,6 +136,8 @@ ACCOUNT_SIGNUP_FIELDS = [
 ACCOUNT_EMAIL_VERIFICATION = "none"
 SOCIALACCOUNT_LOGIN_ON_GET = True
 
+ACCOUNT_EMAIL_VERIFICATION = "none"
+SOCIALACCOUNT_LOGIN_ON_GET = True
 
 # ======================================================
 # VALIDAÇÃO DE SENHAS
