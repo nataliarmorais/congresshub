@@ -1,116 +1,73 @@
 {% extends "core/base.html" %}
 
-{% block title %}Meus Eventos | CongressHub{% endblock %}
+{% block title %}Painel do Organizador | CongressHub{% endblock %}
 
 {% block content %}
-<div class="max-w-7xl mx-auto px-6 py-12">
 
-  <!-- HEADER -->
-  <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-12 gap-6">
-    <div>
-      <h1 class="text-3xl font-bold text-gray-900">Meus Eventos</h1>
-      <p class="text-gray-600">Gerencie e acompanhe seus eventos</p>
-    </div>
+<section class="bg-gray-50 py-16">
+  <div class="max-w-7xl mx-auto px-6">
 
-    <!-- 🔥 BOTÃO FUNCIONAL -->
-    <a href="{% url 'criar_evento' %}"
-       class="inline-flex items-center gap-2 bg-blue-900 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 transition">
-      + Criar Evento
-    </a>
-  </div>
-
-  <!-- KPIs -->
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
-
-    <!-- INSCRITOS -->
-    <div class="bg-white border rounded-2xl p-6 shadow-sm">
-      <p class="text-sm text-gray-500">Total de Inscritos</p>
-      <p class="text-3xl font-bold text-gray-900 mt-2">
-        {{ kpis.inscritos }}
-      </p>
-      <p class="text-sm text-green-600 mt-2">
-        +12% em relação ao mês anterior
+    <!-- TÍTULO -->
+    <div class="mb-12">
+      <h1 class="text-3xl font-bold mb-2">Painel do Organizador</h1>
+      <p class="text-gray-600">
+        Gerencie seus eventos e acompanhe seus resultados
       </p>
     </div>
 
-    <!-- RECEITA -->
-    <div class="bg-white border rounded-2xl p-6 shadow-sm">
-      <p class="text-sm text-gray-500">Receita Total</p>
-      <p class="text-3xl font-bold text-gray-900 mt-2">
-        {{ kpis.receita }}
-      </p>
-      <p class="text-sm text-gray-500 mt-2">
-        Across 3 active events
-      </p>
+    <!-- KPIs -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+      <div class="bg-white rounded-xl border p-6">
+        <p class="text-sm text-gray-500">Inscritos</p>
+        <p class="text-3xl font-bold mt-2">{{ kpis.inscritos }}</p>
+      </div>
+
+      <div class="bg-white rounded-xl border p-6">
+        <p class="text-sm text-gray-500">Receita</p>
+        <p class="text-3xl font-bold mt-2">{{ kpis.receita }}</p>
+      </div>
+
+      <div class="bg-white rounded-xl border p-6">
+        <p class="text-sm text-gray-500">Conversão</p>
+        <p class="text-3xl font-bold mt-2">{{ kpis.conversao }}</p>
+      </div>
     </div>
 
-    <!-- CONVERSÃO -->
-    <div class="bg-white border rounded-2xl p-6 shadow-sm">
-      <p class="text-sm text-gray-500">Taxa de Conversão</p>
-      <p class="text-3xl font-bold text-gray-900 mt-2">
-        {{ kpis.conversao }}
-      </p>
-      <p class="text-sm text-green-600 mt-2">
-        +5% desde o último período
-      </p>
+    <!-- EVENTOS -->
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-bold">Seus eventos</h2>
+
+      <a href="{% url 'criar_evento' %}"
+         class="bg-blue-900 text-white px-6 py-3 rounded-full
+                text-sm font-semibold hover:bg-blue-800 transition">
+        Criar evento +
+      </a>
     </div>
-
-  </div>
-
-  <!-- LISTA DE EVENTOS -->
-  <div class="space-y-6">
 
     {% if eventos %}
-      {% for evento in eventos %}
-      <div class="bg-white border rounded-2xl p-6 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% for evento in eventos %}
+          <div class="bg-white rounded-2xl border shadow-sm hover:shadow-lg transition">
+            <div class="p-6">
+              <h3 class="font-bold text-lg mb-2">{{ evento.nome }}</h3>
+              <p class="text-sm text-gray-600 mb-4">
+                {{ evento.descricao|truncatechars:100 }}
+              </p>
 
-        <!-- INFO EVENTO -->
-        <div class="flex-1">
-          <div class="flex items-center gap-3">
-            <h2 class="text-xl font-semibold text-gray-900">
-              {{ evento.titulo }}
-            </h2>
-
-            <span class="px-3 py-1 text-xs rounded-full font-medium
-              {% if evento.status == 'Ativo' %}
-                bg-green-100 text-green-700
-              {% else %}
-                bg-gray-200 text-gray-700
-              {% endif %}
-            ">
-              {{ evento.status }}
-            </span>
+              <ul class="text-sm text-gray-500 space-y-1">
+                <li>📅 {{ evento.data }}</li>
+                <li>📍 {{ evento.local }}</li>
+                <li>🎟️ {{ evento.quantidade_disponivel }} vagas</li>
+              </ul>
+            </div>
           </div>
-
-          <div class="mt-4 flex flex-wrap gap-6 text-sm text-gray-600">
-            <span>📅 {{ evento.data }}</span>
-            <span>📍 {{ evento.local }}</span>
-            <span>👥 {{ evento.inscritos }} inscritos</span>
-          </div>
-        </div>
-
-        <!-- MÉTRICAS -->
-        <div class="text-left md:text-right min-w-[180px]">
-          <p class="text-sm text-gray-500">Receita</p>
-          <p class="text-lg font-semibold text-gray-900">
-            {{ evento.receita }}
-          </p>
-
-          <p class="text-sm text-gray-500 mt-3">Taxa de ocupação</p>
-          <p class="font-semibold text-gray-900">
-            {{ evento.ocupacao }}
-          </p>
-        </div>
-
+        {% endfor %}
       </div>
-      {% endfor %}
     {% else %}
-      <div class="bg-white border rounded-2xl p-10 shadow-sm text-center text-gray-600">
-        Você ainda não criou nenhum evento.
-      </div>
+      <p class="text-gray-500">Você ainda não criou nenhum evento.</p>
     {% endif %}
 
   </div>
+</section>
 
-</div>
 {% endblock %}

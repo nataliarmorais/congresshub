@@ -1,3 +1,4 @@
+{% load socialaccount %}
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -40,6 +41,7 @@
           </div>
           {% endif %}
 
+          <!-- LOGIN EMAIL -->
           <form method="POST" class="space-y-4">
             {% csrf_token %}
 
@@ -84,13 +86,16 @@
             </button>
           </form>
 
+          <!-- DIVISOR -->
           <div class="my-6 flex items-center gap-3">
             <div class="flex-1 h-px bg-gray-200"></div>
             <span class="text-xs text-gray-400">OU</span>
             <div class="flex-1 h-px bg-gray-200"></div>
           </div>
 
-          <button
+          <!-- LOGIN GOOGLE (FUNCIONAL) -->
+          <a
+            href="{% provider_login_url 'google' %}"
             class="w-full border border-gray-300 py-2.5 rounded-lg
                    flex items-center justify-center gap-3 hover:bg-gray-50 transition"
           >
@@ -100,7 +105,7 @@
               alt="Google"
             >
             Continuar com Google
-          </button>
+          </a>
 
           <p class="mt-6 text-sm text-center text-gray-600">
             Não tem uma conta?

@@ -19,45 +19,35 @@
       <!-- ================= COLUNA PRINCIPAL ================= -->
       <div class="lg:col-span-2 space-y-8">
 
-        <!-- IMAGEM DO EVENTO (CORRETA) -->
+        <!-- IMAGEM -->
         {% if evento.imagem %}
-          <img
-            src="{{ evento.imagem.url }}"
-            alt="{{ evento.nome }}"
-            class="w-full h-[420px] object-cover rounded-xl shadow"
-          >
+          <img src="{{ evento.imagem.url }}"
+               alt="{{ evento.nome }}"
+               class="w-full h-[420px] object-cover rounded-xl shadow">
         {% else %}
-          <div class="w-full h-[420px] bg-gray-200 rounded-xl flex items-center justify-center">
+          <div class="w-full h-[420px] bg-gray-200 rounded-xl
+                      flex items-center justify-center">
             <span class="text-gray-500">Imagem não disponível</span>
           </div>
         {% endif %}
 
         <!-- TÍTULO -->
         <div>
-          <h1 class="text-3xl font-bold mb-2">
-            {{ evento.nome }}
-          </h1>
-          <p class="text-gray-600">
-            {{ evento.descricao }}
-          </p>
+          <h1 class="text-3xl font-bold mb-2">{{ evento.nome }}</h1>
+          <p class="text-gray-600">{{ evento.descricao }}</p>
         </div>
 
-        <!-- SOBRE O EVENTO -->
+        <!-- SOBRE -->
         <div class="bg-white rounded-xl border p-6">
-          <h2 class="text-lg font-semibold mb-3">
-            Sobre o evento
-          </h2>
+          <h2 class="text-lg font-semibold mb-3">Sobre o evento</h2>
           <p class="text-gray-600 leading-relaxed">
             {{ evento.descricao }}
           </p>
         </div>
 
-        <!-- O QUE VOCÊ VAI ENCONTRAR -->
+        <!-- CONTEÚDO -->
         <div class="bg-white rounded-xl border p-6">
-          <h2 class="text-lg font-semibold mb-3">
-            O que você vai encontrar
-          </h2>
-
+          <h2 class="text-lg font-semibold mb-3">O que você vai encontrar</h2>
           <ul class="list-disc list-inside text-gray-600 space-y-2">
             <li>Palestras com especialistas renomados</li>
             <li>Workshops práticos e conteúdo aplicado</li>
@@ -73,8 +63,8 @@
       <!-- ================= SIDEBAR ================= -->
       <aside class="bg-white rounded-xl border p-6 h-fit sticky top-24">
 
+        <!-- DETALHES -->
         <div class="space-y-4 text-sm text-gray-600">
-
           <div class="flex justify-between">
             <span>📅 Data</span>
             <span>{{ evento.data }}</span>
@@ -103,31 +93,58 @@
             <span>🎟️ Vagas</span>
             <span>{{ evento.vagas_disponiveis }}</span>
           </div>
-
         </div>
 
         <div class="border-t my-6"></div>
 
-        <div class="text-center space-y-4">
-          <p class="text-2xl font-bold">
-            R$ {{ evento.preco }}
-          </p>
+        <!-- PREÇO -->
+        <p class="text-2xl font-bold text-center mb-4">
+          R$ {{ evento.preco }}
+        </p>
 
-          <button
-            class="w-full bg-blue-900 text-white py-3 rounded-full
-                   text-sm font-semibold hover:bg-blue-800 transition">
+        <!-- BOTÃO -->
+        <form method="post" action="{% url 'add_to_cart' evento.id %}">
+          {% csrf_token %}
+          <button type="submit"
+            class="w-full bg-blue-900 hover:bg-blue-800
+                   text-white font-semibold py-3 rounded-full
+                   transition">
             Adicionar ao carrinho
           </button>
+        </form>
 
-          <p class="text-xs text-gray-500">
-            Pagamento seguro • Confirmação imediata
+        <!-- FEEDBACK ADICIONADO -->
+        {% if request.GET.added %}
+        <div class="mt-6 bg-green-50 border border-green-200
+                    rounded-xl p-4 space-y-3">
+
+          <p class="font-semibold text-green-700 flex items-center gap-2">
+            🛒 Evento adicionado ao carrinho
+          </p>
+
+          <div class="text-sm text-gray-700 space-y-1">
+            <p>📅 {{ evento.data }}</p>
+            {% if evento.horario %}<p>⏰ {{ evento.horario }}</p>{% endif %}
+            <p>📍 {{ evento.local }}</p>
+            {% if evento.venue %}<p>🏢 {{ evento.venue }}</p>{% endif %}
+          </div>
+
+          <a href="{% url 'carrinho' %}"
+             class="block w-full bg-blue-900 hover:bg-blue-800
+                    text-white text-center font-semibold
+                    py-2 rounded-lg transition">
+            Ver carrinho
+          </a>
+
+          <p class="text-xs text-gray-500 text-center">
+            Pagamento seguro via PIX ou Cartão
           </p>
         </div>
+        {% endif %}
 
       </aside>
 
     </div>
-
   </div>
 </section>
 

@@ -47,11 +47,7 @@ def login_view(request):
         username = request.POST.get("username")
         password = request.POST.get("password")
 
-        user = authenticate(
-            request,
-            username=username,
-            password=password
-        )
+        user = authenticate(request, username=username, password=password)
 
         if user:
             login(request, user)
@@ -102,14 +98,11 @@ def logout_view(request):
 
 @login_required(login_url="login")
 def organizadores(request):
-    is_organizador = UserEventRole.objects.filter(
-        user=request.user,
-        role__nome="ORGANIZADOR"
-    ).exists()
-
-    if not is_organizador:
-        return redirect("home")
-
+    """
+    MVP:
+    Qualquer usuário logado pode acessar o painel de organizador.
+    Regras de papel (ORGANIZADOR) podem ser aplicadas depois.
+    """
     context = {
         "kpis": {
             "inscritos": 346,
@@ -124,14 +117,6 @@ def organizadores(request):
 
 @login_required(login_url="login")
 def criar_evento(request):
-    is_organizador = UserEventRole.objects.filter(
-        user=request.user,
-        role__nome="ORGANIZADOR"
-    ).exists()
-
-    if not is_organizador:
-        return redirect("home")
-
     if request.method == "POST":
         Event.objects.create(
             nome=request.POST.get("nome"),
@@ -154,6 +139,9 @@ def criar_evento(request):
 # ======================================================
 
 def add_to_cart(request, event_id):
+    if request.method != "POST":
+        return redirect("eventos")
+
     evento = get_object_or_404(Event, id=event_id)
 
     cart = request.session.get("cart", {})
@@ -173,6 +161,23 @@ def add_to_cart(request, event_id):
     request.session["cart"] = cart
     request.session.modified = True
 
+    return redirect(f"/eventos/{evento.id}/?added=1")
+
+
+def decrease_quantity(request, event_id):
+    cart = request.session.get("cart", {})
+    event_id = str(event_id)
+
+    if event_id in cart:
+        cart[event_id]["quantidade"] -= 1
+        cart[event_id]["subtotal"] -= cart[event_id]["preco"]
+
+        if cart[event_id]["quantidade"] <= 0:
+            del cart[event_id]
+
+    request.session["cart"] = cart
+    request.session.modified = True
+
     return redirect("carrinho")
 
 
@@ -182,7 +187,9 @@ def remove_from_cart(request, event_id):
 
     if event_id in cart:
         del cart[event_id]
-        request.session.modified = True
+
+    request.session["cart"] = cart
+    request.session.modified = True
 
     return redirect("carrinho")
 
