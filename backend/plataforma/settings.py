@@ -1,13 +1,11 @@
 from pathlib import Path
 import os
-from dotenv import load_dotenv
 
 # ======================================================
 # BASE DIR
 # ======================================================
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-load_dotenv()
 
 # ======================================================
 # SEGURANÇA (DEV)
@@ -23,6 +21,7 @@ ALLOWED_HOSTS = [
     "127.0.0.1",
     "localhost",
 ]
+
 
 # ======================================================
 # APLICAÇÕES
@@ -47,7 +46,6 @@ INSTALLED_APPS = [
     "core",
 ]
 
-SITE_ID = 1
 
 # ======================================================
 # MIDDLEWARE
@@ -66,11 +64,13 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
+
 # ======================================================
 # URL / WSGI
 # ======================================================
 ROOT_URLCONF = "plataforma.urls"
 WSGI_APPLICATION = "plataforma.wsgi.application"
+
 
 # ======================================================
 # TEMPLATES
@@ -93,6 +93,7 @@ TEMPLATES = [
     },
 ]
 
+
 # ======================================================
 # BANCO DE DADOS
 # ======================================================
@@ -103,6 +104,7 @@ DATABASES = {
     }
 }
 
+
 # ======================================================
 # AUTENTICAÇÃO
 # ======================================================
@@ -111,16 +113,18 @@ AUTH_USER_MODEL = "core.User"
 AUTHENTICATION_BACKENDS = [
     "core.backends.EmailBackend",
     "django.contrib.auth.backends.ModelBackend",
-    "allauth.account.auth_backends.AuthenticationBackend",
 ]
 
 LOGIN_URL = "/login/"
 LOGIN_REDIRECT_URL = "/organizadores/"
 LOGOUT_REDIRECT_URL = "/login/"
 
+
 # ======================================================
 # ALLAUTH (NOVO PADRÃO – SEM WARNINGS)
 # ======================================================
+SITE_ID = 1
+
 ACCOUNT_LOGIN_METHODS = {"email"}
 
 ACCOUNT_SIGNUP_FIELDS = [
@@ -132,23 +136,27 @@ ACCOUNT_SIGNUP_FIELDS = [
 ACCOUNT_EMAIL_VERIFICATION = "none"
 SOCIALACCOUNT_LOGIN_ON_GET = True
 
+ACCOUNT_EMAIL_VERIFICATION = "none"
+SOCIALACCOUNT_LOGIN_ON_GET = True
+
 # ======================================================
 # VALIDAÇÃO DE SENHAS
 # ======================================================
 AUTH_PASSWORD_VALIDATORS = [
     {
-        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"
+        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
     },
     {
-        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"
+        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
     },
     {
-        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"
+        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
     },
     {
-        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"
+        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
     },
 ]
+
 
 # ======================================================
 # INTERNACIONALIZAÇÃO
@@ -158,13 +166,16 @@ TIME_ZONE = "America/Recife"
 USE_I18N = True
 USE_TZ = True
 
+
 # ======================================================
 # ARQUIVOS ESTÁTICOS
 # ======================================================
 STATIC_URL = "/static/"
+
 STATICFILES_DIRS = [
     BASE_DIR.parent / "frontend" / "static",
 ]
+
 
 # ======================================================
 # ARQUIVOS DE MÍDIA
@@ -172,16 +183,6 @@ STATICFILES_DIRS = [
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
-# ======================================================
-# EMAIL (RESET DE SENHA)
-# ======================================================
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-EMAIL_HOST = "smtp.gmail.com"
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER")
-EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD")
-DEFAULT_FROM_EMAIL = "CongressHub <noreply@congresshub.com>"
 
 # ======================================================
 # SESSÕES / DEFAULT FIELD
