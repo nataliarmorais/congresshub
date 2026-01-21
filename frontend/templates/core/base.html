@@ -27,7 +27,7 @@
       </a>
 
       <!-- NAV -->
-      <nav class="flex items-center gap-3 text-sm">
+      <nav class="flex items-center gap-4 text-sm">
 
         <!-- EVENTOS -->
         <a href="{% url 'eventos' %}"
@@ -38,38 +38,18 @@
         </a>
 
         <!-- ORGANIZADORES -->
-        
-<a href="{% url 'organizadores' %}"
-   class="px-4 py-2 rounded-lg border
-          text-gray-700 font-medium
-          hover:bg-gray-100 hover:text-blue-900 transition">
-  Organizadores
-</a>
-        <!-- LOGIN -->
-        <a href="{% url 'login' %}"
+        <a href="{% url 'organizadores' %}"
            class="px-4 py-2 rounded-lg border
                   text-gray-700 font-medium
-                  hover:bg-gray-100 hover:text-blue-900
-                  transition flex items-center gap-2">
-
-          <svg xmlns="http://www.w3.org/2000/svg"
-               class="w-4 h-4"
-               fill="none" viewBox="0 0 24 24"
-               stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6A2.25 2.25 0 0 0 5.25 5.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15" />
-            <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M18 12H9" />
-          </svg>
-          Login
+                  hover:bg-gray-100 hover:text-blue-900 transition">
+          Organizadores
         </a>
 
-        <!-- CARRINHO (AGORA FUNCIONA) -->
+        <!-- CARRINHO -->
         <a href="{% url 'carrinho' %}"
            class="w-10 h-10 flex items-center justify-center
                   border rounded-lg text-gray-700
                   hover:bg-gray-100 hover:text-blue-900 transition">
-
           <svg xmlns="http://www.w3.org/2000/svg"
                fill="none" viewBox="0 0 24 24"
                stroke-width="2" stroke="currentColor"
@@ -81,12 +61,66 @@
           </svg>
         </a>
 
-        <!-- CADASTRAR -->
-        <a href="{% url 'cadastro' %}"
-           class="bg-blue-900 text-white px-5 py-2.5 rounded-full
-                  text-sm font-semibold hover:bg-blue-800 transition">
-          Cadastrar
-        </a>
+        <!-- STATUS -->
+        {% if user.is_authenticated %}
+          <span class="flex items-center gap-2 text-sm font-medium text-green-600">
+            <span class="w-2 h-2 rounded-full bg-green-600"></span>
+            Conectado
+          </span>
+        {% else %}
+          <span class="flex items-center gap-2 text-sm font-medium text-red-600">
+            <span class="w-2 h-2 rounded-full bg-red-600"></span>
+            Desconectado
+          </span>
+        {% endif %}
+
+        <!-- AVATAR + SAIR (LOGADO) -->
+        {% if user.is_authenticated %}
+          <div class="flex items-center gap-3">
+
+            <!-- AVATAR -->
+            {% if user.socialaccount_set.all %}
+              <img
+                src="{{ user.socialaccount_set.first.get_avatar_url }}"
+                alt="Avatar"
+                class="w-8 h-8 rounded-full object-cover border"
+              >
+            {% else %}
+              <div
+                class="w-8 h-8 rounded-full bg-blue-900 text-white
+                       flex items-center justify-center text-sm font-semibold"
+              >
+                {{ user.email|first|upper }}
+              </div>
+            {% endif %}
+
+            <!-- SAIR -->
+            <a href="{% url 'logout' %}"
+               class="px-4 py-2 rounded-lg border border-red-400
+                      text-red-600 font-medium
+                      hover:bg-red-50 transition">
+              Sair
+            </a>
+
+          </div>
+        {% else %}
+
+          <!-- LOGIN -->
+          <a href="{% url 'login' %}"
+             class="px-4 py-2 rounded-lg border
+                    text-gray-700 font-medium
+                    hover:bg-gray-100 hover:text-blue-900 transition">
+            Login
+          </a>
+
+          <!-- CADASTRAR -->
+          <a href="{% url 'cadastro' %}"
+             class="bg-blue-900 text-white px-5 py-2.5 rounded-full
+                    text-sm font-semibold hover:bg-blue-800 transition">
+            Cadastrar
+          </a>
+
+        {% endif %}
 
       </nav>
     </div>
@@ -96,58 +130,6 @@
   <main class="flex-1">
     {% block content %}{% endblock %}
   </main>
-
-  <!-- ================= FOOTER ================= -->
-  <footer class="border-t bg-white">
-    <div class="max-w-7xl mx-auto px-6 py-10
-                grid grid-cols-1 md:grid-cols-4 gap-8 text-sm text-gray-600">
-
-      <div>
-        <div class="flex items-center gap-2 font-semibold text-gray-800 mb-3">
-          <span class="bg-blue-900 text-white w-7 h-7 flex items-center justify-center rounded">
-            C
-          </span>
-          CongressHub
-        </div>
-        <p>
-          A plataforma completa para congressos e eventos profissionais
-          em todo o Brasil.
-        </p>
-      </div>
-
-      <div>
-        <h4 class="font-semibold mb-3 text-gray-800">Plataforma</h4>
-        <ul class="space-y-2">
-          <li><a href="{% url 'eventos' %}" class="hover:text-blue-900">Eventos</a></li>
-          <li><a href="#organizador" class="hover:text-blue-900">Para organizadores</a></li>
-          <li><a href="{% url 'cadastro' %}" class="hover:text-blue-900">Cadastre-se</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="font-semibold mb-3 text-gray-800">Suporte</h4>
-        <ul class="space-y-2">
-          <li><a href="#" class="hover:text-blue-900">Central de ajuda</a></li>
-          <li><a href="#" class="hover:text-blue-900">Contato</a></li>
-          <li><a href="#" class="hover:text-blue-900">FAQ</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="font-semibold mb-3 text-gray-800">Legal</h4>
-        <ul class="space-y-2">
-          <li><a href="#" class="hover:text-blue-900">Termos de uso</a></li>
-          <li><a href="#" class="hover:text-blue-900">Privacidade</a></li>
-          <li><a href="#" class="hover:text-blue-900">Cookies</a></li>
-        </ul>
-      </div>
-
-    </div>
-
-    <div class="border-t text-center py-6 text-xs text-gray-500">
-      © 2026 CongressHub. Todos os direitos reservados.
-    </div>
-  </footer>
 
 </body>
 </html>
