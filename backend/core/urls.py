@@ -4,8 +4,11 @@ from django.contrib.auth import views as auth_views
 
 urlpatterns = [
     # PÚBLICO
-    # Temporário: health check na raiz para diagnosticar 502
-    path("", views.health, name="home"),
+    # Health check
+    path("health/", views.health, name="health"),
+
+    # PÚBLICO
+    path("", views.home, name="home"),
     path("eventos/", views.eventos, name="eventos"),
     path("eventos/<int:id>/", views.evento_detalhe, name="evento_detalhe"),
 
