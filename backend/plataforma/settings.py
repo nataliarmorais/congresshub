@@ -7,12 +7,12 @@ import os
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # ======================================================
-# SEGURANÇA (DEV)
+# SEGURANÇA
 # ======================================================
 SECRET_KEY = os.environ.get("SECRET_KEY", "django-insecure-dev-key")
-DEBUG = True
+DEBUG = os.environ.get("DEBUG", "True") == "True"
 
-ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
+ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
 
 # ======================================================
 # APLICAÇÕES
@@ -138,6 +138,7 @@ USE_TZ = True
 # ARQUIVOS ESTÁTICOS
 # ======================================================
 STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR.parent / "frontend" / "static"]
 
 # ======================================================
