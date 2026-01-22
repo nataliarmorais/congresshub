@@ -4,6 +4,11 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from .models import User, Event, UserEventRole
 from .forms import CadastroForm  
+from django.http import HttpResponse
+
+# Health check simples para diagnosticar 502
+def health(request):
+    return HttpResponse("ok", content_type="text/plain")
 
 # ======================================================
 # PÁGINAS PÚBLICAS
