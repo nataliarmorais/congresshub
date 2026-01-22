@@ -1,6 +1,77 @@
 from django import forms
+from django.contrib.auth.models import User
 from .models import Event
 
+# ======================================================
+# FORMULÁRIO DE CADASTRO (FALTAVA ESSE)
+# ======================================================
+
+class CadastroForm(forms.Form):
+    username = forms.CharField(
+        label="Nome de Usuário",
+        max_length=150,
+        required=True,
+        widget=forms.TextInput(attrs={
+            'class': 'w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-900 outline-none',
+            'placeholder': 'Ex: joaosilva'
+        })
+    )
+    email = forms.EmailField(
+        label="E-mail",
+        required=True,
+        widget=forms.EmailInput(attrs={
+            'class': 'w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-900 outline-none',
+            'placeholder': 'seu@email.com'
+        })
+    )
+    password = forms.CharField(
+        label="Senha",
+        widget=forms.PasswordInput(attrs={
+            'class': 'w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-900 outline-none',
+            'placeholder': '••••••••'
+        }),
+        required=True
+    )
+    confirm_password = forms.CharField(
+        label="Confirmar Senha",
+        widget=forms.PasswordInput(attrs={
+            'class': 'w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-900 outline-none',
+            'placeholder': 'Repita a senha'
+        }),
+        required=True
+    )
+    
+    # Adicionamos estes campos para não dar erro de validação, 
+    # mas o salvamento real é feito manualmente na view.py
+    cpf = forms.CharField(required=False, widget=forms.TextInput(attrs={'class': 'hidden'}))
+    telefone = forms.CharField(required=False, widget=forms.TextInput(attrs={'class': 'hidden'}))
+
+    def clean_username(self):
+        username = self.cleaned_data.get('username')
+        if User.objects.filter(username=username).exists():
+            raise forms.ValidationError("Este nome de usuário já está em uso.")
+        return username
+
+    def clean_email(self):
+        email = self.cleaned_data.get('email')
+        if User.objects.filter(email=email).exists():
+            raise forms.ValidationError("Este e-mail já está cadastrado.")
+        return email
+
+    def clean(self):
+        cleaned_data = super().clean()
+        password = cleaned_data.get("password")
+        confirm_password = cleaned_data.get("confirm_password")
+
+        if password and confirm_password and password != confirm_password:
+            self.add_error('confirm_password', "As senhas não conferem.")
+            
+        return cleaned_data
+
+
+# ======================================================
+# FORMULÁRIO DE EVENTOS (O QUE VOCÊ JÁ TINHA)
+# ======================================================
 
 class EventForm(forms.ModelForm):
     """Formulário para cadastro/edição de eventos"""

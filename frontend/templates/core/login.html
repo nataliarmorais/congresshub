@@ -94,6 +94,7 @@
           </div>
 
           <!-- LOGIN GOOGLE (FUNCIONAL) -->
+           {% if socialaccount_providers.google %}
           <a
             href="{% provider_login_url 'google' %}"
             class="w-full border border-gray-300 py-2.5 rounded-lg
@@ -106,6 +107,7 @@
             >
             Continuar com Google
           </a>
+          {% endif %}
 
           <p class="mt-6 text-sm text-center text-gray-600">
             Não tem uma conta?
