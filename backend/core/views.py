@@ -1,9 +1,9 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
-
+from django.contrib import messages
 from .models import User, Event, UserEventRole
-
+from .forms import CadastroForm  
 
 # ======================================================
 # PÁGINAS PÚBLICAS
@@ -52,39 +52,59 @@ def login_view(request):
         if user:
             login(request, user)
             return redirect(request.GET.get("next", "home"))
-
-        return render(request, "core/login.html", {
-            "error": "Usuário ou senha inválidos"
-        })
+        
+        # Adiciona mensagem de erro visual
+        messages.error(request, "Usuário ou senha inválidos")
+        return render(request, "core/login.html")
 
     return render(request, "core/login.html")
 
 
 def cadastro(request):
+    """
+    Versão corrigida que salva CPF e Telefone no UserProfile
+    """
     if request.method == "POST":
-        username = request.POST.get("username")
-        email = request.POST.get("email")
-        password = request.POST.get("password")
+        form = CadastroForm(request.POST)
+        if form.is_valid():
+            try:
+                # 1. Cria o Usuário Padrão (Nome, Email, Senha)
+                user = User.objects.create_user(
+                    username=form.cleaned_data["username"],
+                    email=form.cleaned_data["email"],
+                    password=form.cleaned_data["password"]
+                )
 
-        if User.objects.filter(username=username).exists():
-            return render(request, "core/cadastro.html", {
-                "error": "Usuário já existe"
-            })
+                # 2. PEGA CPF E TELEFONE NA FORÇA BRUTA (request.POST)
+                # Ignoramos a validação do form para esses campos para garantir que pegamos o dado
+                cpf_form = request.POST.get('cpf')
+                telefone_form = request.POST.get('telefone')
 
-        if User.objects.filter(email=email).exists():
-            return render(request, "core/cadastro.html", {
-                "error": "E-mail já cadastrado"
-            })
+                # 3. Salva no Perfil
+                # O perfil já existe (criado pelo signals.py), só atualizamos
+                if hasattr(user, 'profile'):
+                    user.profile.cpf = cpf_form
+                    user.profile.telefone = telefone_form
+                    user.profile.save()
+                
+                messages.success(request, "Cadastro realizado com sucesso! Faça login.")
+                return redirect("login")
+                
+            except Exception as e:
+                # Se der erro, deleta o usuário para não sujar o banco
+                if 'user' in locals():
+                    user.delete()
+                messages.error(request, f"Erro ao cadastrar: {str(e)}")
+        else:
+            # Se o form for inválido, mostramos os erros
+            for field, errors in form.errors.items():
+                for error in errors:
+                    messages.error(request, f"{field}: {error}")
 
-        User.objects.create_user(
-            username=username,
-            email=email,
-            password=password
-        )
-
-        return redirect("login")
-
-    return render(request, "core/cadastro.html")
+    else:
+        form = CadastroForm()
+    
+    return render(request, "core/cadastro.html", {'form': form})
 
 
 def logout_view(request):

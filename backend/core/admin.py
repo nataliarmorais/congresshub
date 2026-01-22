@@ -1,19 +1,32 @@
 from django.contrib import admin
-from django.contrib.auth.admin import UserAdmin
-from .models import User, Event, EventRole, UserEventRole, Purchase, Ticket
+from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
+from django.contrib.auth.models import User
+from .models import UserProfile, Event, EventRole, UserEventRole, Purchase, Ticket
+
+# ======================================================
+# 1. CORREÇÃO DO USUÁRIO (USER + USERPROFILE)
+# ======================================================
+
+# Isso faz os campos CPF e Telefone aparecerem DENTRO da tela do Usuário
+class UserProfileInline(admin.StackedInline):
+    model = UserProfile
+    can_delete = False
+    verbose_name_plural = 'Informações Adicionais (CPF/Telefone)'
+
+# Criamos um novo Admin de Usuário que inclui o Inline acima
+class UserAdmin(BaseUserAdmin):
+    inlines = (UserProfileInline,)
+    # Mantemos a visualização padrão do Django (username, email, etc)
+    list_display = ('username', 'email', 'first_name', 'last_name', 'is_staff')
+
+# O Pulo do Gato: Removemos o User padrão do Django e registramos o nosso turbinado
+admin.site.unregister(User)
+admin.site.register(User, UserAdmin)
 
 
-@admin.register(User)
-class CustomUserAdmin(UserAdmin):
-    """Admin customizado para o modelo User"""
-    fieldsets = UserAdmin.fieldsets + (
-        ('Informações Adicionais', {'fields': ('cpf', 'telefone')}),
-    )
-    add_fieldsets = UserAdmin.add_fieldsets + (
-        ('Informações Adicionais', {'fields': ('cpf', 'telefone')}),
-    )
-    list_display = ['username', 'email', 'cpf', 'is_staff', 'is_active']
-
+# ======================================================
+# 2. SEUS ADMINS ORIGINAIS (MANTIDOS E INTEGRADOS)
+# ======================================================
 
 @admin.register(Event)
 class EventAdmin(admin.ModelAdmin):
@@ -54,5 +67,3 @@ class TicketAdmin(admin.ModelAdmin):
     list_display = ['codigo', 'purchase', 'status']
     list_filter = ['status']
     search_fields = ['codigo']
-
-

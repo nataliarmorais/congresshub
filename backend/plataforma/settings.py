@@ -90,7 +90,7 @@ DATABASES = {
 # ======================================================
 # AUTENTICAÇÃO
 # ======================================================
-AUTH_USER_MODEL = "core.User"
+#AUTH_USER_MODEL = "core.User"  21/01/2026
 
 AUTHENTICATION_BACKENDS = [
     "django.contrib.auth.backends.ModelBackend",
@@ -104,7 +104,7 @@ LOGOUT_REDIRECT_URL = "/login/"
 # ======================================================
 # DJANGO-ALLAUTH (PADRÃO ATUAL – SEM WARNINGS)
 # ======================================================
-SITE_ID = 2
+SITE_ID = 1
 
 ACCOUNT_LOGIN_METHODS = {"email"}
 ACCOUNT_SIGNUP_FIELDS = [
